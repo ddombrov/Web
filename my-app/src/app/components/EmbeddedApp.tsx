@@ -5,12 +5,13 @@ import IconButton from "@mui/material/IconButton";
 import FullscreenIcon from "@mui/icons-material/Fullscreen";
 import FullscreenExitIcon from "@mui/icons-material/FullscreenExit";
 
-type Props = { src: string; title: string; allow: string };
+// `fullscreenButton` is off for a project that has its own full screen button.
+type Props = { src: string; title: string; allow: string; fullscreenButton?: boolean };
 
 // On a phone the project opens covering the whole window, the site's top bar included. Browsers only allow
 // real full screen after a tap (and iPhone Safari not at all for page elements), so covering the window is
 // the default there, and the button adds real full screen where the browser supports it.
-export default function EmbeddedApp({ src, title, allow }: Props) {
+export default function EmbeddedApp({ src, title, allow, fullscreenButton = true }: Props) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [covering, setCovering] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -51,7 +52,7 @@ export default function EmbeddedApp({ src, title, allow }: Props) {
       }}
     >
       <iframe src={src} title={title} allow={allow} style={{ width: "100%", height: "100%", border: 0, display: "block" }} />
-      <IconButton
+      {fullscreenButton && <IconButton
         onClick={toggle}
         aria-label={label}
         title={label}
@@ -67,7 +68,7 @@ export default function EmbeddedApp({ src, title, allow }: Props) {
         }}
       >
         {expanded ? <FullscreenExitIcon /> : <FullscreenIcon />}
-      </IconButton>
+      </IconButton>}
     </div>
   );
 }
